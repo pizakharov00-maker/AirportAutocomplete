@@ -35,8 +35,8 @@ internal class Program
 
         try
         {
-            // Создаем сервис поиска, передаем индекс колонки и тип
-            var searchService = new SearchService(filePath, columnNumber - 1, columnType);
+            // Создаем сервис поиска, передаем индекс колонки (1-based), так как пользователь вводит 1-based
+            var searchService = new SearchService(filePath, columnNumber, columnType);
 
             Console.WriteLine("Программа запущена. Для выхода введите '!quit'.");
 
@@ -44,12 +44,18 @@ internal class Program
             while (true)
             {
                 Console.Write("Введите текст для поиска: ");
-                string input = Console.ReadLine();
+                string? input = Console.ReadLine();
 
                 if (input == "!quit") 
                 {
                     break; // Завершение программы
                 }
+
+                if (input == null)
+                {
+                    continue;
+                }
+
                 // Выполняем поиск и измеряем время
                 var results = searchService.Search(input, out long elapsedMs);
 
